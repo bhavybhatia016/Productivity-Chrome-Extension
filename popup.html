@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">Productivity Chrome Extension</span>
+      </div>
+      <div class="session-toggle">
+        <span class="toggle-label">Blocking</span>
+        <label class="toggle">
+          <input type="checkbox" id="sessionToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="timer">Timer</button>
+      <button class="tab" data-tab="sites">Sites</button>
+      <button class="tab" data-tab="stats">Stats</button>
+    </nav>
+
+    <!-- Timer Tab -->
+    <div class="tab-content active" id="tab-timer">
+      <div class="timer-section">
+        <div class="mode-badges">
+          <span class="mode-badge" id="modeBadge">FOCUS</span>
+          <span class="session-count" id="sessionCount">0 sessions</span>
+        </div>
+
+        <div class="timer-ring-container">
+          <svg class="timer-ring" viewBox="0 0 200 200">
+            <circle class="ring-bg" cx="100" cy="100" r="88" />
+            <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88" />
+          </svg>
+          <div class="timer-center">
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-mode" id="timerModeLabel">Work Session</div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn-ctrl" id="resetBtn" title="Reset">↺</button>
+          <button class="btn-primary" id="startBtn">Start Focus</button>
+          <button class="btn-ctrl" id="skipBtn" title="Skip">⏭</button>
+        </div>
+
+        <div class="duration-settings">
+          <div class="duration-item">
+            <label>Focus</label>
+            <div class="duration-control">
+              <button class="dur-btn" data-type="work" data-action="dec">−</button>
+              <span id="workDuration">25</span>m
+              <button class="dur-btn" data-type="work" data-action="inc">+</button>
+            </div>
+          </div>
+          <div class="divider-dot"></div>
+          <div class="duration-item">
+            <label>Break</label>
+            <div class="duration-control">
+              <button class="dur-btn" data-type="break" data-action="dec">−</button>
+              <span id="breakDuration">5</span>m
+              <button class="dur-btn" data-type="break" data-action="inc">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="distraction-banner" id="distractionBanner">
+          <span class="distraction-icon">🚫</span>
+          <span>Distraction attempts: <strong id="distractionCount">0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sites Tab -->
+    <div class="tab-content" id="tab-sites">
+      <div class="sites-section">
+        <p class="section-desc">Add websites to block during focus sessions.</p>
+
+        <div class="add-site-form">
+          <input type="text" id="siteInput" placeholder="e.g. youtube.com" class="site-input" />
+          <button class="btn-add" id="addSiteBtn">Add</button>
+        </div>
+
+        <div class="quick-adds">
+          <span class="quick-label">Quick add:</span>
+          <button class="quick-btn" data-site="youtube.com">YouTube</button>
+          <button class="quick-btn" data-site="twitter.com">Twitter</button>
+          <button class="quick-btn" data-site="instagram.com">Instagram</button>
+          <button class="quick-btn" data-site="reddit.com">Reddit</button>
+          <button class="quick-btn" data-site="tiktok.com">TikTok</button>
+          <button class="quick-btn" data-site="facebook.com">Facebook</button>
+        </div>
+
+        <div class="sites-list" id="sitesList">
+          <div class="empty-state" id="emptySites">
+            <div class="empty-icon">🛡️</div>
+            <p>No sites blocked yet.<br/>Add some above!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Tab -->
+    <div class="tab-content" id="tab-stats">
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card primary">
+            <div class="stat-value" id="statSessions">0</div>
+            <div class="stat-label">Sessions Done</div>
+          </div>
+          <div class="stat-card danger">
+            <div class="stat-value" id="statDistractions">0</div>
+            <div class="stat-label">Distractions</div>
+          </div>
+          <div class="stat-card success">
+            <div class="stat-value" id="statFocusTime">0h</div>
+            <div class="stat-label">Focus Time</div>
+          </div>
+          <div class="stat-card neutral">
+            <div class="stat-value" id="statSitesBlocked">0</div>
+            <div class="stat-label">Sites Blocked</div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="chart-header">
+            <span class="chart-title">Weekly Distractions</span>
+          </div>
+          <div class="bar-chart" id="barChart">
+            <!-- bars rendered by JS -->
+          </div>
+        </div>
+
+        <div class="productivity-score">
+          <div class="score-label">Productivity Score</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar" id="scoreBar"></div>
+          </div>
+          <div class="score-val" id="scoreVal">—</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

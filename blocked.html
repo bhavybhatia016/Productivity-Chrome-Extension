@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Blocked — FocusGuard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0f14;
+      --bg2: #14161e;
+      --border: #252836;
+      --accent: #4fffb0;
+      --danger: #ff4e6a;
+      --text: #e8eaf0;
+      --text2: #8a8fa8;
+      --text3: #555a72;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Animated grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,255,176,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,255,176,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(40px); }
+    }
+
+    .container {
+      position: relative;
+      text-align: center;
+      max-width: 520px;
+      padding: 48px 40px;
+      background: rgba(20, 22, 30, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      animation: appear 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .shield {
+      font-size: 64px;
+      margin-bottom: 8px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(255,78,106,0.4)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 24px rgba(255,78,106,0.7)); }
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--danger);
+      border: 1px solid rgba(255,78,106,0.4);
+      background: rgba(255,78,106,0.08);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .blocked-url {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--text3);
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      background: rgba(255,78,106,0.05);
+      border: 1px solid rgba(255,78,106,0.15);
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    .message {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+
+    .message strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .quotes {
+      margin-bottom: 32px;
+    }
+
+    .quote {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text3);
+      line-height: 1.6;
+      padding: 16px 20px;
+      border-left: 2px solid var(--accent);
+      text-align: left;
+      background: rgba(79,255,176,0.04);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-size: 12px;
+      color: var(--text3);
+      font-family: var(--mono);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-back {
+      background: var(--accent);
+      color: #060809;
+      border: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 12px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-back:hover { background: #6fffbd; transform: translateY(-1px); }
+
+    .btn-proceed {
+      background: transparent;
+      color: var(--text3);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-proceed:hover {
+      color: var(--danger);
+      border-color: rgba(255,78,106,0.4);
+    }
+
+    .counter-wrap {
+      margin-top: 24px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .counter-wrap span {
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="shield">🛡️</div>
+    <div class="badge">BLOCKED BY Productivity Chrome Extension</div>
+
+    <h1>Stay Focused.</h1>
+
+    <div class="blocked-url" id="blockedUrl">Loading...</div>
+
+    <p class="message">
+      You're in a <strong>focus session</strong>. This site has been blocked<br />
+      to help you stay on track with your goals.
+    </p>
+
+    <div class="quotes">
+      <div class="quote" id="quoteEl">
+        The secret of getting ahead is getting started.
+        <cite>— Mark Twain</cite>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-back" onclick="history.back()">← Go Back</button>
+      <a class="btn-proceed" href="#" id="proceedBtn">Proceed anyway</a>
+    </div>
+
+    <div class="counter-wrap">
+      Distraction attempts this session: <span id="distractCount">—</span>
+    </div>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "The secret of getting ahead is getting started.", by: "Mark Twain" },
+      { text: "Focus on being productive instead of busy.", by: "Tim Ferriss" },
+      { text: "Do the hard jobs first. The easy jobs will take care of themselves.", by: "Dale Carnegie" },
+      { text: "You don't have to see the whole staircase, just take the first step.", by: "Martin Luther King Jr." },
+      { text: "The more you lose yourself in something bigger than yourself, the more energy you will have.", by: "Norman Vincent Peale" },
+      { text: "Productivity is never an accident. It is always the result of a commitment to excellence.", by: "Paul J. Meyer" },
+      { text: "Your future is created by what you do today, not tomorrow.", by: "Robert Kiyosaki" }
+    ];
+
+    // Show random quote
+    const q = quotes[Math.floor(Math.random() * quotes.length)];
+    document.getElementById('quoteEl').innerHTML = `${q.text}<cite>— ${q.by}</cite>`;
+
+    // Show blocked URL
+    const params = new URLSearchParams(window.location.search);
+    const site = params.get('site') || '';
+    try {
+      const url = new URL(site);
+      document.getElementById('blockedUrl').textContent = url.hostname;
+      document.getElementById('proceedBtn').href = site;
+    } catch {
+      document.getElementById('blockedUrl').textContent = 'This site';
+      document.getElementById('proceedBtn').style.display = 'none';
+    }
+
+    // Show distraction count
+    chrome.storage.local.get('distractionCount', (data) => {
+      document.getElementById('distractCount').textContent = data.distractionCount || 0;
+    });
+  </script>
+</body>
+</html>
